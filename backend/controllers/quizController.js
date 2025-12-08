@@ -11,12 +11,12 @@ let leaderboard = [];
 // Generate quiz session
 export const generateQuiz = async (req, res) => {
   try {
-    const { subject, difficulty = 'medium', numQuestions = 5, type = 'multiple-choice' } = req.body;
+    const { subject, difficulty = 'medium', numQuestions = 5, type = 'multiple-choice', contextMaterial } = req.body;
 
-    if (!subject) {
+    if (!subject && !contextMaterial) {
       return res.status(400).json({
         success: false,
-        message: 'Subject is required to generate quiz questions'
+        message: 'Subject or context material is required to generate quiz questions'
       });
     }
 
@@ -26,7 +26,12 @@ export const generateQuiz = async (req, res) => {
       hard: 'advanced and challenging level'
     };
 
-    const prompt = `Generate ${numQuestions} ${type} questions about ${subject} at ${difficultyLevels[difficulty] || 'intermediate level'}.
+    let promptContext = `about ${subject}`;
+    if (contextMaterial) {
+      promptContext = `based on the following material: "${contextMaterial.substring(0, 1000)}..."`;
+    }
+
+    const prompt = `Generate ${numQuestions} ${type} questions ${promptContext} at ${difficultyLevels[difficulty] || 'intermediate level'}.
 For each question, provide:
 1. The question text
 2. Four answer options (A, B, C, D)

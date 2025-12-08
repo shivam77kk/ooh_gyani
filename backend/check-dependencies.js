@@ -1,0 +1,17 @@
+import '@google/generative-ai'; console.log('genAI ok');
+import 'axios'; console.log('axios ok');
+import 'bcryptjs'; console.log('bcryptjs ok');
+import 'cloudinary'; console.log('cloudinary ok');
+import 'cors'; console.log('cors ok');
+import 'dotenv'; console.log('dotenv ok');
+import 'express'; console.log('express ok');
+import 'express-validator'; console.log('express-validator ok');
+import 'google-auth-library'; console.log('google-auth-library ok');
+import 'jsonwebtoken'; console.log('jsonwebtoken ok');
+import 'mongoose'; console.log('mongoose ok');
+import 'multer'; console.log('multer ok');
+import 'multer-storage-cloudinary'; console.log('multer-storage-cloudinary ok');
+import 'pdf-parse'; console.log('pdf-parse ok');
+import 'socket.io'; console.log('socket.io ok');
+import 'uuid'; console.log('uuid ok');
+console.log('All modules loaded');

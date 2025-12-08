@@ -48,7 +48,10 @@ router.get('/', (req, res) => {
     endpoints: {
       start: 'POST /api/debates/start',
       submitTurn: 'POST /api/debates/:id/turn',
-      getResult: 'GET /api/debates/:id/result'
+      realtimeCoaching: 'POST /api/debates/:id/coach',
+      realtimeCoaching: 'POST /api/debates/:id/coach',
+      getResult: 'GET /api/debates/:id/result',
+      analyze: 'POST /api/debates/analyze'
     }
   });
 });
@@ -98,5 +101,28 @@ router.get('/:id/result', [
   next();
 }, debateController.getDebateResult);
 
-export default router;
+// Analyze argument
+router.post('/analyze', auth, debateController.analyzeArgument);
 
+// Real-time coaching
+router.post(
+  '/:id/coach',
+  auth,
+  [
+    param('id').isMongoId().withMessage('Invalid debate ID'),
+    body('text').isString().notEmpty().withMessage('Text is required')
+  ],
+  (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        errors: errors.array()
+      });
+    }
+    next();
+  },
+  debateController.getRealTimeCoaching
+);
+
+export default router;

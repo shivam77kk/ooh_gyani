@@ -24,6 +24,9 @@ import quizRoutes from './routes/quiz.js';
 import streakRoutes from './routes/streak.js';
 import studyplanRoutes from './routes/studyplan.js';
 import summarizerRoutes from './routes/summarizer.js';
+import gamificationRoutes from './routes/gamification.js';
+import mentalHealthRoutes from './routes/mentalHealth.js';
+import ttsRoutes from './routes/tts.js';
 
 const app = express();
 
@@ -43,7 +46,7 @@ const connectDB = async () => {
   try {
     const conn = await mongoose.connect(process.env.MONGO_URI);
     const dbName = conn.connection.db.databaseName;
-    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
+    console.log(`✅ MongoDB Connected`);
     console.log(`📦 Database: ${dbName}`);
 
     if (dbName !== 'education') {
@@ -71,6 +74,9 @@ app.use('/api/quiz', quizRoutes);
 app.use('/api/streak', streakRoutes);
 app.use('/api/studyplan', studyplanRoutes);
 app.use('/api/summarizer', summarizerRoutes);
+app.use('/api/gamification', gamificationRoutes);
+app.use('/api/mental-health', mentalHealthRoutes);
+app.use('/api/tts', ttsRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
